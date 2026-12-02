@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/Playfair-Display.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DM-Sans.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+.rj-guide {
+  --gold: #c8a96e;
+  --gold-light: #e2c98a;
+  --gold-dark: #a07840;
+  --black: #0a0806;
+  --dark: #13110d;
+  --ivory: #fbf8f2;
+  --ivory-3: #e8e0d0;
+  --text: #3c3628;
+  --muted: #7a7060;
+  --display: 'Playfair Display', Georgia, serif;
+  --transition: .28s cubic-bezier(.4, 0, .2, 1);
+  margin: 0;
+  color: var(--text);
+  background: var(--ivory);
+  font: 400 1rem/1.7 'DM Sans', sans-serif;
+}
+.rj-guide *, .rj-guide *::before, .rj-guide *::after { box-sizing: border-box; }
+.rj-guide :where(h1, h2, h3, p) { margin: 0; }
+.rj-guide :where(h1, h2, h3) { font-family: var(--display); color: var(--dark); font-weight: 400; line-height: 1.2; }
+.rj-guide :where(button, input, select) { font: inherit; }
+.rj-guide button { cursor: pointer; }
+.rj-guide :focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
+.rj-guide .wrap { max-width: 1260px; margin-inline: auto; padding-inline: 28px; }
+.rj-guide .masthead {
+  background: rgba(10, 8, 6, .96); border-bottom: 1px solid rgba(200, 169, 110, .18);
+  position: sticky; top: 0; z-index: 2; backdrop-filter: blur(16px);
+}
+.rj-guide .nav-inner, .rj-guide .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.rj-guide .nav-inner { min-height: 76px; }
+.rj-guide .brand, .rj-guide .footer-brand { display: inline-flex; align-items: center; gap: 14px; }
+.rj-guide .brand { color: white; font: 400 20px/1.7 var(--display); text-decoration: none; letter-spacing: .03em; }
+.rj-guide .brand img, .rj-guide .footer-brand img { filter: drop-shadow(0 2px 8px rgba(200,169,110,.45)); }
+.rj-guide .brand small { display: block; color: var(--gold); margin-top: -3px; font: 400 9px/1.7 'DM Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.rj-guide nav { display: flex; flex-wrap: wrap; gap: 28px; }
+.rj-guide nav a { text-decoration: none; color: rgba(255,255,255,.7); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding-block: 6px; border-bottom: 1px solid transparent; transition: color var(--transition), border-color var(--transition); }
+.rj-guide nav a:hover, .rj-guide nav a:focus-visible { color: var(--gold); border-color: var(--gold); }
+.rj-guide .page-hero { background: var(--dark); text-align: center; padding-block: 56px; border-bottom: 1px solid rgba(200,169,110,.15); }
+.rj-guide h1 { color: white; font-size: clamp(48px, 7vw, 80px); margin-bottom: 8px; }
+.rj-guide .ornament { display: block; margin-top: 10px; color: var(--gold); letter-spacing: 10px; font-size: 13px; }
+.rj-guide .content { padding-block: 64px 80px; }
+.rj-guide .guides { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px; }
+.rj-guide .card, .rj-guide .care { min-width: 0; padding: 48px; border-radius: 6px; background: white; box-shadow: 0 12px 48px rgba(0,0,0,.12); }
+.rj-guide h2 { font-size: 34px; margin-bottom: 16px; }
+.rj-guide :where(h2, main) { scroll-margin-top: 96px; }
+.rj-guide .card > p { color: var(--muted); }
+.rj-guide .choices, .rj-guide .fields { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.rj-guide .choices button { background: white; color: var(--text); border: 1.5px solid var(--ivory-3); border-radius: 40px; padding: 8px 20px; font-size: 12px; font-weight: 600; letter-spacing: .07em; transition: background var(--transition), border-color var(--transition); }
+.rj-guide .choices button:hover, .rj-guide .choices button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.rj-guide .fields { gap: 16px; }
+.rj-guide .fields label { display: grid; flex: 1 1 7rem; min-width: 0; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.rj-guide :where(input, select) { min-width: 0; width: 100%; padding: 13px 16px; border-radius: 6px; border: 1.5px solid var(--ivory-3); background: var(--ivory); color: var(--text); font: 400 14px/1.4 'DM Sans', sans-serif; transition: background var(--transition), border-color var(--transition); }
+.rj-guide :where(input, select):focus { border-color: var(--gold); background: white; box-shadow: 0 0 0 3px rgba(200,169,110,.12); }
+.rj-guide input[aria-invalid="true"] { border-color: #c0392b; }
+.rj-guide #weight-help { margin-top: 8px; font-size: 13px; }
+.rj-guide .reading, .rj-guide output { display: grid; margin-top: 24px; color: var(--text); font-size: 14px; }
+.rj-guide :where(.reading, output) strong { color: var(--dark); font: 400 clamp(34px,4.5vw,56px)/1.2 var(--display); overflow-wrap: anywhere; }
+.rj-guide .scale { margin-top: 12px; height: 4px; background: var(--ivory-3); }
+.rj-guide .scale span { display: block; height: 100%; background: var(--gold); transition: width var(--transition); }
+.rj-guide .care { margin-top: 32px; }
+.rj-guide .tip { border-top: 1px solid var(--ivory-3); }
+.rj-guide .tip button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 18px 0; border: 0; color: var(--text); background: transparent; text-align: left; font: 400 20px/1.4 var(--display); }
+.rj-guide .tip button:hover, .rj-guide .tip button span { color: var(--gold-dark); }
+.rj-guide .tip p { margin-bottom: 20px; max-width: 70ch; }
+.rj-guide footer { background: var(--black); border-top: 1px solid rgba(200,169,110,.12); color: var(--gold); }
+.rj-guide .footer-inner { padding-block: 32px; }
+.rj-guide .footer-brand { gap: 8px; font: 400 28px/1.2 var(--display); }
+.rj-guide footer span { font-size: 12px; letter-spacing: .15em; }
+@media (max-width: 1024px) {
+  .rj-guide .card, .rj-guide .care { padding: 32px; }
+}
+@media (max-width: 768px) {
+  .rj-guide .guides { grid-template-columns: 1fr; }
+  .rj-guide .brand { font-size: 16px; }
+  .rj-guide .brand small { font-size: 8px; letter-spacing: .15em; }
+  .rj-guide .brand img { width: 36px; height: 36px; }
+  .rj-guide .masthead nav { display: none; }
+  .rj-guide .footer-inner { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 480px) {
+  .rj-guide .card, .rj-guide .care { padding: 28px 20px; }
+  .rj-guide .content { padding-block: 40px; }
+  .rj-guide .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rj-guide .choices button { min-height: 44px; padding-inline: 2px; }
+  .rj-guide .fields { flex-direction: column; }
+  .rj-guide .fields label { flex-basis: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rj-guide *, .rj-guide *::before, .rj-guide *::after { transition: none; }
+}
