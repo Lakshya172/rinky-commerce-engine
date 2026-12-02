@@ -8,17 +8,42 @@ export default function Page() {
   return (
     <>
       <header className="masthead">
-        <span className="wordmark">Rinky Jewellers</span>
-        <span>University demonstration</span>
-      </header>
-      <main>
-        <h1>Jewellery care <i>&amp;</i> purity guide</h1>
-        <div className="guides">
-          <GoldPurityGuide karats={karats} />
-          <GoldCalculator karats={karats} />
+        <div className="wrap nav-inner">
+          <a className="brand" href="#guide">
+            <img src="/logo-icon.svg" alt="" width="42" height="42" />
+            <span>Rinky Jewellers<small>Awas Vikas · Kanpur</small></span>
+          </a>
+          <nav aria-label="Guide sections">
+            <a href="#purity-title">Gold purity</a>
+            <a href="#calculator-title">Calculator</a>
+            <a href="#care-title">Care tips</a>
+          </nav>
         </div>
-        <JewelleryCareTips />
+      </header>
+      <main id="guide">
+        <div className="page-hero">
+          <div className="wrap">
+            <h1>Jewellery care &amp; purity guide</h1>
+            <span className="ornament" aria-hidden="true">✦ ✦ ✦</span>
+          </div>
+        </div>
+        <div className="wrap content">
+          <div className="guides">
+            <GoldPurityGuide karats={karats} />
+            <GoldCalculator karats={karats} />
+          </div>
+          <JewelleryCareTips />
+        </div>
       </main>
+      <footer>
+        <div className="wrap footer-inner">
+          <div className="footer-brand">
+            <img src="/logo-icon.svg" alt="" width="32" height="32" />
+            Rinky Jewellers
+          </div>
+          <span>Elegance You Can Wear</span>
+        </div>
+      </footer>
     </>
   );
 }

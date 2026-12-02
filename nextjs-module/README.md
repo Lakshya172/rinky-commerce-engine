@@ -1,30 +1,29 @@
-# Rinky Jewellers · Jewellery Care and Purity Guide
+# Rinky Jewellers Jewellery Care & Purity Guide
 
-An independent academic extension of Rinky Commerce Engine. It uses static educational content and runs on your laptop. The Express storefront does not import this package.
+A standalone customer guide to gold purity, estimated fine gold weight and caring for jewellery. All calculations use the entered metal weight and nominal karat. A jeweller can assess the actual alloy and stone weight.
 
 ## Run locally
 
-From the repository root, with Node.js 20.9 or later:
+From this directory, with Node.js 20.9 or later:
 
 ```sh
-cd nextjs-module
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3001. Stop the development server with Ctrl+C before testing the production build:
+Open http://localhost:3001. Stop the development server before running the production build on the same port:
 
 ```sh
 npm run build
 npm start
 ```
 
-## Viva walkthrough
+## Structure
 
-Next.js App Router renders the shared document in `app/layout.jsx` and the guide at `/` in `app/page.jsx`. These are Server Components. The page passes the same karat choices as props to two independent Client Components.
+The Next.js App Router page and layout render the document and storefront branding. The three independent React Client Components own their selection, input and accordion state. Karat choices are props shared by the purity guide and calculator. All interactions work locally.
 
-1. Select 18 KT in the purity guide to show 75% nominal purity.
-2. Enter 10 g and choose 22 KT in the calculator to estimate 9.16667 g of pure gold. Zero, negative and nonnumeric weights display guidance.
-3. Expand a care tip and select it again to collapse it.
+## Future storefront integration
 
-React's useState remembers each selection. JSX expresses the controls and their current output. Event handlers update state, and React renders the corresponding result. The module uses no API routes, credentials, external fonts, database or live prices.
+The guide runs as its own application. No Express routes, database, credentials, live rates or storefront scripts are required. Its navigation uses same-page anchors. The emblem and favicon are copies of the storefront assets. Playfair Display and DM Sans are served locally; their upstream Open Font Licenses are in `public/fonts/`.
+
+For a future approved integration, decide the public route and asset base first. If mounting below a path prefix, configure the Next.js base path and update the root-relative URLs for the emblem and fonts. Keep the component tree inside the `rj-guide` styling boundary. Recheck keyboard navigation, mobile layout, asset URLs and storefront navigation on staging before enabling a live link.
