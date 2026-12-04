@@ -1,4 +1,4 @@
-# Rinky Commerce Engine
+# Rinky Commerce Engine.
 
 **Production Full-Stack Commerce Platform for Rinky Jewellers**
 
